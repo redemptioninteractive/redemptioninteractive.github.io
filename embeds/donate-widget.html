@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redemption Interactive donation form (Google Sites embed)</title>
+<!--
+  DONATION FORM FOR GOOGLE SITES (/donate): Insert > Embed > Embed code, paste this whole file.
+  Give the embed box a height of about 720 px.
+
+  No server is needed. The form only builds the address of one of our live Stripe Payment Links
+  and opens it in a new tab, where Stripe takes the payment:
+    - Give once uses the pay-what-you-want link with ?prefilled_amount=<cents> (the donor can still change it).
+    - Monthly uses the fixed $5, $10 or $25 link. Other monthly amounts need a new Stripe price first.
+  It collects nothing itself and sends nothing anywhere.
+
+  Start on Monthly (the /donate-monthly page): set FORCE_MODE below to "monthly".
+  In the local preview, ?mode=monthly in the address does the same.
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px;
+    background: transparent;
+    color: #1D2A44;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    max-width: 440px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 2px solid #CFE0EE;
+    border-radius: 22px;
+    padding: 24px 22px 20px;
+    box-shadow: 0 6px 0 #CFE0EE, 0 12px 24px rgba(29, 42, 68, 0.07);
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+  .title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.2rem; font-weight: 800; }
+  .title svg { flex: none; }
+
+  .freq { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .opt {
+    font: inherit; font-size: 1.02rem; font-weight: 700; color: #1D2A44;
+    background: #FFFFFF; border: 2px solid #CFE0EE; border-radius: 14px;
+    min-height: 50px; padding: 10px 8px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: border-color .12s, background .12s, transform .06s;
+  }
+  .opt:hover { border-color: #90C2EC; }
+  .opt:active { transform: translateY(1px); }
+  .opt[aria-pressed="true"], .opt[aria-checked="true"] { border-color: #1E88E5; background: #EAF4FD; color: #1565C0; }
+  .opt:focus-visible, .amount input:focus-visible, .give:focus-visible, details summary:focus-visible {
+    outline: 3px solid #F2C14E; outline-offset: 2px;
+  }
+  .heart { color: #E8302A; }
+
+  .amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+
+  .amount {
+    display: flex; align-items: center; gap: 4px;
+    border: 2px solid #CFE0EE; border-radius: 14px; padding: 6px 14px; min-height: 58px;
+  }
+  .amount:focus-within { border-color: #1E88E5; }
+  .amount span { font-size: 1.6rem; font-weight: 700; }
+  .amount input {
+    flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 1.6rem; font-weight: 700; color: #1D2A44;
+    background: transparent; padding: 4px 0;
+  }
+  .amount input:disabled { color: #1D2A44; -webkit-text-fill-color: #1D2A44; opacity: 1; }
+  .amount small { font-size: 0.85rem; font-weight: 700; color: #5E6E8C; }
+  .hint { min-height: 1.3em; margin: 6px 2px 0; font-size: 0.84rem; color: #5E6E8C; }
+  .hint.error { color: #B3261E; font-weight: 600; }
+
+  .give {
+    display: block; width: 100%; margin-top: 14px; padding: 15px 16px;
+    font: inherit; font-size: 1.08rem; font-weight: 800; text-align: center; text-decoration: none;
+    color: #FFFFFF; background: #26C231; border-radius: 14px; box-shadow: 0 5px 0 #0AA014;
+    transition: transform .06s, box-shadow .06s;
+  }
+  .give:hover { background: #22B52C; }
+  .give:active { transform: translateY(3px); box-shadow: 0 2px 0 #0AA014; }
+  .give[aria-disabled="true"] { background: #A9B7C9; box-shadow: 0 5px 0 #8C9AAE; cursor: not-allowed; }
+  .secure { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 0; font-size: 0.8rem; color: #5E6E8C; }
+
+  .faq { margin-top: 14px; border-top: 1.5px solid #E3F2FC; padding-top: 6px; }
+  details { border-bottom: 1.5px solid #E3F2FC; }
+  details summary { cursor: pointer; list-style: none; padding: 9px 22px 9px 2px; font-size: 0.88rem; font-weight: 700; color: #1565C0; position: relative; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; position: absolute; right: 4px; top: 7px; font-size: 1.05rem; color: #5E6E8C; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 2px 10px; font-size: 0.84rem; line-height: 1.55; color: #33415C; }
+  details a, .foot a { color: #1565C0; font-weight: 700; }
+  .foot { margin: 12px 0 0; font-size: 0.8rem; line-height: 1.5; color: #5E6E8C; text-align: center; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="head">
+    <h2 class="title">
+      <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M13 1 2 5v8c0 7 4.7 12.2 11 14 6.3-1.8 11-7 11-14V5L13 1z" fill="#E3F7E5" stroke="#26C231" stroke-width="2"/><rect x="8.5" y="12.5" width="9" height="7.5" rx="1.6" fill="#26C231"/><path d="M10.5 12.5v-2a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#26C231" stroke-width="2"/></svg>
+      <span data-t="title"></span>
+    </h2>
+  </div>
+
+  <div class="freq" role="group" data-t-label="freqLabel">
+    <button type="button" class="opt" id="once" aria-pressed="true"><span data-t="once"></span></button>
+    <button type="button" class="opt" id="monthly" aria-pressed="false"><span class="heart" aria-hidden="true">&#9829;</span><span data-t="monthly"></span></button>
+  </div>
+
+  <div class="amounts" id="amounts" role="radiogroup" data-t-label="amountLabel"></div>
+
+  <label class="amount" for="custom">
+    <span aria-hidden="true">$</span>
+    <input id="custom" inputmode="decimal" autocomplete="off" maxlength="9">
+    <small>USD</small>
+  </label>
+  <p class="hint" id="hint" aria-live="polite"></p>
+
+  <a class="give" id="give" href="#" target="_blank" rel="noopener"></a>
+  <p class="secure">
+    <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.6" fill="#5E6E8C"/><path d="M3 6V4.5a3 3 0 0 1 6 0V6" fill="none" stroke="#5E6E8C" stroke-width="1.6"/></svg>
+    <span data-t="secure"></span>
+  </p>
+
+  <div class="faq">
+    <details><summary data-t="qTax"></summary><p data-t="aTax"></p></details>
+    <details><summary data-t="qCancel"></summary><p data-t-html="aCancel"></p></details>
+    <details><summary data-t="qSafe"></summary><p data-t="aSafe"></p></details>
+  </div>
+  <p class="foot" data-t-html="foot"></p>
+</div>
+
+<script>
+(function () {
+  var FORCE_MODE = "";
+
+  // Live Stripe Payment Links (created 2026-12-15). Changing one here changes it everywhere this form is pasted.
+  var ONE_TIME = "https://donate.stripe.com/3cI28r8IGdaV2OGg1gfYY00";
+  var MONTHLY = {
+    5: "https://buy.stripe.com/14A00j8IG5It9d42aqfYY01",
+    10: "https://buy.stripe.com/00w8wP3om5It0Gy7uKfYY02",
+    25: "https://buy.stripe.com/9B6eVd8IG6Mxexo16mfYY03"
+  };
+  var PORTAL = "https://billing.stripe.com/p/login/3cI28r8IGdaV2OGg1gfYY00";
+  var ONCE_AMOUNTS = [250, 100, 50, 25, 10, 5];
+  var ONCE_DEFAULT = 25;
+  var MONTHLY_AMOUNTS = [25, 10, 5];
+  var MONTHLY_DEFAULT = 10;
+  var MIN = 1, MAX = 10000;
+  var EMAIL = "admin@redemptioninteractive.org";
+
+  var T = {
+    en: {
+      title: "Secure donation", freqLabel: "How often", amountLabel: "Amount",
+      once: "Give once", monthly: "Monthly",
+      give: "Donate {a}", giveMonthly: "Donate {a} a month", giveNone: "Choose an amount",
+      onceHint: "Pick an amount or type your own.",
+      monthlyHint: "Monthly gifts come in $5, $10 or $25. You can cancel any time.",
+      tooLow: "The smallest gift is $1.", tooHigh: "For gifts over $10,000, please email us.",
+      secure: "Secure checkout by Stripe. Opens in a new tab.",
+      qTax: "Is my gift tax-deductible?",
+      aTax: "Yes, for US taxpayers, to the extent allowed by law. (May vary by country.) Redemption Interactive Inc. is a 501(c)(3) nonprofit (EIN 43-2701832). No goods or services are given in exchange for your gift. Stripe emails you a receipt after every gift.",
+      qCancel: "Can I change or cancel a monthly gift?",
+      aCancel: "Yes, any time. <a href=\"{portal}\" target=\"_blank\" rel=\"noopener\">Manage your monthly gift</a> with the email address you gave with it.",
+      qSafe: "Is my donation secure and private?",
+      aSafe: "Stripe processes the payment on its own secure page. Stripe collects your name, email and card details; we never see or store your card number, and we use your email only to send your receipt.",
+      foot: "This page is for grown-ups. Questions, donor-advised funds or church partnerships? Email <a href=\"mailto:{email}\">{email}</a>."
+    }
+  };
+
+  var state = { lang: "en", monthly: false, amount: ONCE_DEFAULT };
+  var el = function (id) { return document.getElementById(id); };
+  var amountsBox = el("amounts"), custom = el("custom"), hint = el("hint"), give = el("give");
+
+  function money(n) {
+    return "$" + n;
+  }
+  function fill(s) { return s.replace(/\{portal\}/g, PORTAL).replace(/\{email\}/g, EMAIL); }
+
+  function renderText() {
+    var t = T[state.lang];
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t[n.getAttribute("data-t")]; });
+    document.querySelectorAll("[data-t-html]").forEach(function (n) { n.innerHTML = fill(t[n.getAttribute("data-t-html")]); });
+    document.querySelectorAll("[data-t-label]").forEach(function (n) { n.setAttribute("aria-label", t[n.getAttribute("data-t-label")]); });
+  }
+
+  function renderAmounts() {
+    var list = state.monthly ? MONTHLY_AMOUNTS : ONCE_AMOUNTS;
+    amountsBox.innerHTML = "";
+    list.forEach(function (n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(n === state.amount));
+      b.textContent = money(n);
+      b.addEventListener("click", function () { state.amount = n; custom.value = String(n); update(); });
+      amountsBox.appendChild(b);
+    });
+  }
+
+  function update() {
+    var t = T[state.lang];
+    el("once").setAttribute("aria-pressed", String(!state.monthly));
+    el("monthly").setAttribute("aria-pressed", String(state.monthly));
+    renderAmounts();
+    custom.disabled = state.monthly;
+    custom.setAttribute("aria-label", t.amountLabel + " (USD)");
+    if (state.monthly) custom.value = String(state.amount);
+
+    var a = state.amount, url = null, msg = state.monthly ? t.monthlyHint : t.onceHint, bad = false;
+    if (state.monthly) {
+      url = MONTHLY[a] || null;
+    } else if (a == null || isNaN(a)) {
+      url = null;
+    } else if (a < MIN) {
+      msg = t.tooLow; bad = true;
+    } else if (a > MAX) {
+      msg = t.tooHigh; bad = true;
+    } else {
+      url = ONE_TIME + "?prefilled_amount=" + Math.round(a * 100);
+    }
+
+    hint.textContent = msg;
+    hint.className = bad ? "hint error" : "hint";
+    var shown = a != null && !isNaN(a) ? money(a % 1 ? a.toFixed(2) : a) : "";
+    give.textContent = url ? (state.monthly ? t.giveMonthly : t.give).replace("{a}", shown) : t.giveNone;
+    if (url) { give.href = url; give.removeAttribute("aria-disabled"); }
+    else { give.removeAttribute("href"); give.setAttribute("aria-disabled", "true"); }
+  }
+
+  custom.addEventListener("input", function () {
+    var v = custom.value.replace(/[^0-9.,]/g, "").replace(",", ".");
+    if (v !== custom.value) custom.value = v;
+    var n = parseFloat(v);
+    state.amount = v === "" || isNaN(n) ? null : Math.round(n * 100) / 100;
+    update();
+  });
+  el("once").addEventListener("click", function () {
+    if (!state.monthly) return;
+    state.monthly = false; state.amount = ONCE_DEFAULT; custom.value = String(ONCE_DEFAULT); update();
+  });
+  el("monthly").addEventListener("click", function () {
+    if (state.monthly) return;
+    state.monthly = true; state.amount = MONTHLY_DEFAULT; update();
+  });
+  give.addEventListener("click", function (e) { if (!give.getAttribute("href")) e.preventDefault(); });
+
+  if (FORCE_MODE === "monthly" || /[?&]mode=monthly\b/.test(location.search)) {
+    state.monthly = true; state.amount = MONTHLY_DEFAULT;
+  }
+  custom.value = String(state.amount);
+  renderText();
+  update();
+})();
+</script>
+</body>
+</html>

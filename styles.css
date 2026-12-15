@@ -1,0 +1,618 @@
+/* Redemption Interactive & Bible Play — Official Web Palette (synced with Assets/Hub/Runtime/Palette.cs)
+   Designed to mirror Google Sites custom theme capabilities + joyful toy-block Bible Play identity */
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --paper: #F5FBFF;
+  --cloud: #FFFFFF;
+  --mist: #E3F2FC;
+  --ink: #1D2A44;
+  --ink-muted: #5E6E8C;
+  --ink-on-sky: #162642;
+  --line: #CFE0EE;
+  --sea: #1E88E5;
+  --sea-dark: #1565C0;
+  --lagoon: #4FC3F7;
+  --grass: #26C231;
+  --grass-dark: #0AA014;
+  --gold: #F2C14E;
+  --star-ink: #9A6700;
+  --cherry: #E8302A;
+  --brick: #FF8A2B;
+  --grape: #8E5CF0;
+  --teal: #12B5B0;
+  --night: #161A2F;
+  --deep: #1F2440;
+  --cream: #F7F3E8;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 10px 28px rgba(29, 42, 68, 0.08);
+  --shadow-card: 0 6px 0 #CFE0EE, 0 12px 24px rgba(29, 42, 68, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Google Sites Builder Helper Bar (local preview only) */
+.builder-bar {
+  background: var(--night);
+  color: var(--cream);
+  font-size: 0.85rem;
+  padding: 0.55rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--gold);
+}
+.builder-bar strong { color: var(--gold); }
+.builder-bar-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.builder-toggle {
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.85rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.builder-toggle:hover { background: rgba(255,255,255,0.25); }
+.builder-toggle.active { background: var(--gold); color: var(--night); border-color: var(--gold); }
+
+/* Navigation Header (matches Google Sites Top Navigation) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-link img {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.brand-name {
+  font-family: 'Lilita One', cursive, sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.brand-sub {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sea-dark);
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-pill);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.site-nav a:hover {
+  background: var(--mist);
+  color: var(--sea-dark);
+}
+.site-nav a[aria-current="page"] {
+  background: var(--mist);
+  color: var(--sea-dark);
+  font-weight: 700;
+}
+/* Two giving buttons, as on comeandseefoundation.org: outlined Donate, filled Give Monthly */
+.site-nav a.nav-donate,
+.site-nav a.nav-monthly {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.88rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--grass);
+}
+.site-nav a.nav-donate {
+  margin-left: 0.4rem;
+  background: transparent;
+  color: var(--grass-dark);
+}
+.site-nav a.nav-donate:hover,
+.site-nav a.nav-donate[aria-current="page"] {
+  background: var(--grass);
+  color: #fff;
+}
+.site-nav a.nav-monthly {
+  background: var(--grass);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--grass-dark);
+}
+.site-nav a.nav-monthly:hover,
+.site-nav a.nav-monthly[aria-current="page"] {
+  background: #20b12b;
+  color: #fff;
+}
+
+/* Hero Banner (matches Google Sites Header Banner using google-sites-header-banner.png) */
+.hero {
+  background: url('assets/google-sites-header-banner.png') center bottom / cover no-repeat;
+  padding: 4.25rem 1.5rem 4.75rem;
+  border-bottom: 4px solid var(--grass-dark);
+  position: relative;
+}
+.hero-compact {
+  padding: 3rem 1.5rem 3.5rem;
+}
+.hero-card {
+  max-width: 960px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.94);
+  border: 3px solid #FFFFFF;
+  border-radius: 28px;
+  padding: 2.5rem 2.5rem;
+  box-shadow: 0 12px 36px rgba(22, 38, 66, 0.14);
+  text-align: center;
+}
+.eyebrow {
+  display: inline-block;
+  background: var(--mist);
+  color: var(--sea-dark);
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+}
+h1, h2, h3 {
+  color: var(--ink);
+  margin-top: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-family: 'Lilita One', cursive, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.3vw, 3.15rem);
+  line-height: 1.14;
+  margin-bottom: 1rem;
+}
+h2 {
+  font-family: 'Lilita One', cursive, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+}
+h3 {
+  font-weight: 800;
+  font-size: 1.22rem;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+.lead {
+  font-size: 1.14rem;
+  color: #2C3D5E;
+  max-width: 46rem;
+  margin: 0 auto 1.6rem;
+}
+
+/* Toy-Block Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+.btn-row.left { justify-content: flex-start; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 0.82rem 1.55rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.btn:hover { filter: brightness(1.04); transform: translateY(-1px); }
+.btn:active { transform: translateY(2px); }
+.btn-primary {
+  background: var(--sea);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--sea-dark);
+}
+.btn-give {
+  background: var(--grass);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--grass-dark);
+}
+.btn-secondary {
+  background: var(--cloud);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 4px 0 var(--line);
+}
+.store-badge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  background: var(--night);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 1.02rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: 14px;
+  border: 2px solid #2E365F;
+  box-shadow: 0 4px 0 #0D1020;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.store-badge-link:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.store-badge-link:active {
+  transform: translateY(2px);
+}
+.google-play-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Sections (maps 1:1 to Google Sites Section Palettes: Regular / Emphasis 1 / Emphasis 2) */
+.section {
+  padding: 4rem 1.5rem;
+  position: relative;
+}
+.section-white { background: var(--cloud); }
+.section-mist { background: var(--mist); }
+.section-paper { background: var(--paper); }
+.section-night {
+  background: var(--deep);
+  color: var(--cream);
+}
+.section-night h2, .section-night h3 { color: #FFFFFF; }
+.section-night p, .section-night li { color: #DCE4F7; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.container-narrow {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.section-header {
+  max-width: 740px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+.section-header p {
+  color: var(--ink-muted);
+  font-size: 1.06rem;
+  margin: 0;
+}
+.section-night .section-header p { color: #B8C4E0; }
+
+/* Copy-for-Google-Sites Button (shown when Copy Mode is active) */
+.gs-copy-btn {
+  display: none;
+  margin-bottom: 1rem;
+  background: var(--gold);
+  color: var(--night);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.38rem 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #C4931E;
+}
+body.copy-mode .gs-copy-btn { display: inline-flex; align-items: center; gap: 0.4rem; }
+body.copy-mode .section { outline: 2px dashed rgba(30, 136, 229, 0.35); outline-offset: -6px; }
+
+/* Grids & Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 2rem;
+  align-items: center;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: var(--cloud);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+}
+.section-night .card {
+  background: #2A3157;
+  border-color: #39416E;
+  box-shadow: 0 6px 0 #161A2F;
+}
+.card p:last-child { margin-bottom: 0; }
+
+.pill-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.65rem;
+}
+.badge-arcade { background: #E3F2FD; color: #0D47A1; }
+.badge-puzzle { background: #E8F5E9; color: #1B5E20; }
+.badge-strategy { background: #FFF3E0; color: #E65100; }
+.badge-action { background: #FCE4EC; color: #880E4F; }
+.badge-creative { background: #F3E5F5; color: #4A148C; }
+
+/* Game Cards */
+.game-card {
+  background: var(--cloud);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.game-card-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.game-card-top img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  object-fit: contain;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 4px;
+  flex-shrink: 0;
+}
+.game-tagline {
+  font-weight: 700;
+  color: var(--sea-dark);
+  margin: 0;
+  font-size: 0.98rem;
+}
+.verse-box {
+  background: var(--paper);
+  border-left: 4px solid var(--gold);
+  padding: 0.7rem 0.9rem;
+  border-radius: 0 12px 12px 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-top: auto;
+}
+.verse-box cite {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 0.25rem;
+  font-size: 0.83rem;
+}
+
+/* Feature Media */
+.showcase-img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 3px solid #fff;
+  box-shadow: var(--shadow-soft);
+  display: block;
+}
+
+/* Transparency & Owner Fill-in Highlight */
+.placeholder-token {
+  background: #FFF3CD;
+  color: #7A4F01;
+  border: 1px dashed #D99B26;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.92em;
+}
+.notice-box {
+  background: #FFF9E6;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+}
+.info-box {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.6rem;
+  margin: 1.5rem 0;
+}
+
+/* FAQ List */
+.faq-item {
+  background: var(--cloud);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.6rem;
+  margin-bottom: 1rem;
+}
+.faq-item h3 { margin-bottom: 0.45rem; color: var(--ink); }
+.faq-item p { margin: 0; color: #344563; }
+
+/* Simulated Form Preview (represents Google Form / Zeffy embed in Google Sites) */
+.form-preview {
+  background: var(--cloud);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+.form-group { margin-bottom: 1.15rem; }
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.93rem;
+  margin-bottom: 0.35rem;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.96rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Global Nonprofit Compliance Footer (Mandatory on all pages for Google Ad Grants) */
+.site-footer {
+  background: var(--night);
+  color: var(--cream);
+  padding: 3.5rem 1.5rem 2.5rem;
+  border-top: 5px solid var(--sea);
+}
+.footer-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+}
+.site-footer h3 {
+  color: #FFFFFF;
+  font-size: 1.08rem;
+  margin-bottom: 0.75rem;
+}
+.site-footer p {
+  color: #C2CBE3;
+  font-size: 0.93rem;
+  margin: 0 0 0.75rem;
+}
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a {
+  color: #DCE4F7;
+  text-decoration: none;
+  font-size: 0.94rem;
+}
+.footer-links a:hover { color: var(--gold); text-decoration: underline; }
+.footer-legal {
+  max-width: 1100px;
+  margin: 2.25rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #2E365F;
+  font-size: 0.86rem;
+  color: #9AA3C4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (max-width: 780px) {
+  .hero-card { padding: 1.75rem 1.35rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .nav-inner { justify-content: center; }
+}
+
+/* Donation form embed (embeds/donate-widget.html), as Google Sites shows it in an embed box */
+.donate-embed {
+  display: block;
+  width: 100%;
+  max-width: 470px;
+  height: 720px;
+  margin: 0 auto;
+  border: 0;
+}
+
+/* Donate pages: the form sits first in the top banner (left column, and on top when a phone
+   stacks the columns, as Google Sites also does), so it is in view on arrival */
+.hero-donate-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 470px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+.hero-donate .hero-card {
+  margin: 0;
+  text-align: left;
+}
+.hero-donate .hero-card .lead { margin-left: 0; }
+.donate-panel {
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 12px 36px rgba(22, 38, 66, 0.14);
+  padding: 0.5rem 0.25rem;
+}
+@media (max-width: 900px) {
+  .hero-donate-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .hero-donate .hero-card { text-align: center; }
+  .hero-donate .hero-card .lead { margin-left: auto; }
+}
