@@ -180,11 +180,11 @@ body {
   color: #fff;
 }
 
-/* Hero Banner (matches Google Sites Header Banner using google-sites-header-banner.png) */
+/* Hero Banner (Mediterranean Morning watercolor panorama) */
 .hero {
   background: url('assets/google-sites-header-banner.png') center bottom / cover no-repeat;
   padding: 4.25rem 1.5rem 4.75rem;
-  border-bottom: 4px solid var(--grass-dark);
+  border-bottom: 4px solid #C8A96E;
   position: relative;
 }
 .hero-compact {
