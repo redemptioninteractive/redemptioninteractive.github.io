@@ -307,6 +307,18 @@ h3 {
 .store-badge-link:active {
   transform: translateY(2px);
 }
+.store-badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-align: left;
+}
+.store-badge-text small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
 .google-play-icon {
   display: block;
   flex-shrink: 0;
