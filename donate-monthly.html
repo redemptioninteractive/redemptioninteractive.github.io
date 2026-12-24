@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Cookiebot consent banner: must load before Google Tag Manager -->
+  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="d4a3cfdd-0c37-4330-8807-60fc37c1c2a8" data-blockingmode="auto" type="text/javascript"></script>
   <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P4H9QH89"></script>
-  <script>
+  <script data-cookieconsent="ignore" async src="https://www.googletagmanager.com/gtm.js?id=GTM-P4H9QH89"></script>
+  <script data-cookieconsent="ignore">
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -41,7 +43,7 @@
       <div class="hero-donate-grid">
         <div class="donate-panel">
           <!-- In Google Sites: Insert > Embed > Embed code, paste embeds/donate-widget.html with FORCE_MODE = "monthly", height about 720 px. -->
-          <iframe class="donate-embed" src="embeds/donate-widget.html?mode=monthly" title="Monthly donation form"></iframe>
+          <iframe data-cookieconsent="ignore" class="donate-embed" src="embeds/donate-widget.html?mode=monthly" title="Monthly donation form"></iframe>
         </div>
         <div class="hero-card">
           <span class="eyebrow">Give Monthly</span>
@@ -104,6 +106,7 @@
           <li><a href="donate.html">Donate / Give</a></li>
           <li><a href="contact.html">Contact &amp; App Support</a></li>
           <li><a href="privacy.html">Privacy Policy (App &amp; Web)</a></li>
+          <li><a href="javascript:Cookiebot.renew()">Cookie Settings</a></li>
         </ul>
       </div>
     </div>
